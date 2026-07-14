@@ -1,0 +1,19 @@
+# 빌드 산출물
+build/
+*.o
+*.exe
+*.out
+
+# 디버그
+*.dSYM/
+*.pdb
+*.ilk
+
+# 에디터
+.vscode/
+.idea/
+*.swp
+
+# OS
+Thumbs.db
+.DS_Store
