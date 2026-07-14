@@ -1,5 +1,7 @@
 # statechart-examples
 
+[![tests](https://github.com/genie4youu/statechart-examples/actions/workflows/ci.yml/badge.svg)](https://github.com/genie4youu/statechart-examples/actions/workflows/ci.yml)
+
 > 상태기계(statechart)의 개념을 **돌아가는 코드와 테스트**로 확인하는 예제 모음.
 > 각 예제는 블로그 글 하나와 짝을 이루고, **글의 주장을 테스트가 증명한다.**
 
