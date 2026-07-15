@@ -19,6 +19,18 @@ jobs:
           gcc --version
           make --version
 
-      - name: Build & run tests (05-parallel-race)
-        working-directory: 05-parallel-race
-        run: make test
+      - name: Build & run every example that has a Makefile
+        run: |
+          set -e
+          found=0
+          for mk in */Makefile; do
+            dir=$(dirname "$mk")
+            echo "::group::$dir"
+            make -C "$dir" test
+            echo "::endgroup::"
+            found=$((found + 1))
+          done
+          echo "실행한 예제: $found 개"
+          if [ "$found" -eq 0 ]; then
+            echo "Makefile 을 가진 예제가 없다"; exit 1
+          fi
