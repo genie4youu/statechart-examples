@@ -27,10 +27,10 @@ Stateflow의 실행 순서에는 직관과 어긋나는 지점이 몇 군데 있
 
 | # | 예제 | 다루는 것 | 짝이 되는 글 | 상태 |
 | --- | --- | --- | --- | --- |
-| 01 | `01-traffic-light` | State, Transition, 시간 연산자 | | 예정 |
-| 02 | `02-elevator` | 계층 State | | 예정 |
+| 01 | **[`01-traffic-light`](01-traffic-light/)** | State, Transition, 시간 기반 전이 | | 완료 |
+| 02 | **[`02-elevator`](02-elevator/)** | 계층 State (Moving 안에 Up / Down) | | 완료 |
 | 03 | **[`03-debounce`](03-debounce/)** | 노이즈 신호 안정화 (4-State FSM) | | 완료 |
-| 04 | `04-watchdog` | `after()` 타임아웃, fault | | 예정 |
+| 04 | **[`04-watchdog`](04-watchdog/)** | heartbeat 타임아웃 → Fault | | 완료 |
 | 05 | **[`05-parallel-race`](05-parallel-race/)** | 병렬 State의 공유 Data 경합, 1 스텝 지연 | [병렬(AND) State는 "동시"에 실행되지 않는다](https://genie4youu.github.io/posts/stateflow-parallel-and-is-not-simultaneous/) | 완료 |
 
 ---
