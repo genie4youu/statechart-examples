@@ -1,29 +1,28 @@
-# 05 — 병렬(AND) 상태의 공유 변수 경합
+# 05 — 병렬(AND) State의 공유 Data 경합
 
-> **한 줄:** 로직이 완전히 같아도, 병렬 상태의 **실행 순서** 하나 때문에 결과가 한 스텝 늦는다.
-> 이 예제는 그것을 **테스트로 측정해서 증명한다.**
+로직이 완전히 같아도, 병렬 State의 실행 순서 하나 때문에 결과가 한 스텝 늦는다. 이 예제는 그것을 테스트로 측정해서 증명한다.
 
-관련 글 → [Stateflow의 병렬(AND) 상태는 "동시"에 실행되지 않는다](https://genie4youu.github.io/posts/stateflow-parallel-and-is-not-simultaneous/)
+관련 글 → [병렬(AND) State는 "동시"에 실행되지 않는다](https://genie4youu.github.io/posts/stateflow-parallel-and-is-not-simultaneous/)
 
 ---
 
 ## 무엇을 보여주는가
 
-Stateflow에서 병렬(AND) 상태는 **동시에 활성**이지만 **순차 실행**된다. 실행 순서는 각 상태의 우선순위 번호가 정하고, **기본값은 상태를 그린 순서**다.
+Stateflow에서 병렬(AND) State는 동시에 active이지만 순차 실행된다. 실행 순서는 각 State의 우선순위 번호가 정하고, 기본값은 State를 그린 순서다.
 
-두 병렬 상태가 변수 하나를 공유한다고 하자.
+두 병렬 State가 Data 하나를 공유한다고 하자.
 
-| 상태 | 하는 일 |
+| State | 하는 일 |
 | --- | --- |
 | `TempSensor` | `temp` 를 **쓴다** (write) |
 | `FanControl` | `temp` 를 **읽어** 팬을 켠다 (read) |
 
 ```
-순서 A:  TempSensor(1) → FanControl(2)     쓰고 나서 읽는다  ✅
-순서 B:  FanControl(1) → TempSensor(2)     읽고 나서 쓴다    ⚠️
+순서 A:  TempSensor(1) → FanControl(2)     쓰고 나서 읽는다
+순서 B:  FanControl(1) → TempSensor(2)     읽고 나서 쓴다
 ```
 
-**순서 B에서는 읽는 쪽이 "지난 스텝의 값"을 본다.** 로직은 한 글자도 안 바꿨는데 한 스텝 늦는다.
+순서 B에서는 읽는 쪽이 지난 스텝의 값을 본다. 로직은 한 글자도 안 바꿨는데 한 스텝 늦는다.
 
 ---
 
@@ -60,7 +59,7 @@ make clean
  팬이 처음 켜진 스텝            : 3
  측정된 지연(lag)               : 0 스텝
 
- [PASS] 쓰는 상태를 먼저 실행하면 같은 스텝에 즉시 반영된다.
+ [PASS] 쓰는 State를 먼저 실행하면 같은 스텝에 즉시 반영된다.
 ```
 
 ### ⚠️ 순서 B — `FanControl(1) → TempSensor(2)`
@@ -81,7 +80,7 @@ make clean
  팬이 처음 켜진 스텝            : 4
  측정된 지연(lag)               : 1 스텝
 
- [PASS] 읽는 상태를 먼저 실행하면 지난 스텝의 값을 읽는다.
+ [PASS] 읽는 State를 먼저 실행하면 지난 스텝의 값을 읽는다.
         => 로직은 같지만 '순서' 하나 때문에 한 스텝 늦는다.
 ```
 
@@ -89,7 +88,7 @@ make clean
 
 ## 코드를 돌려보고 알게 된 것
 
-**지연이 대칭이다.** 글을 쓸 때는 "켜지는 게 늦는다"만 생각했는데, trace를 보니 **꺼지는 것도 늦는다.**
+지연이 대칭이다. 글을 쓸 때는 켜지는 게 늦는다는 것만 생각했는데, trace를 보니 꺼지는 것도 늦는다.
 
 ```
 step 3 | 35.0도 | fan off   ← 켤 때가 됐는데 안 켜진다
@@ -139,10 +138,10 @@ step 6 | 25.0도 | fan ON    ← 끌 때가 됐는데 안 꺼진다
 
 | 상황 | 해법 |
 | --- | --- |
-| 하나가 **쓰고** 하나가 **읽는다** | **실행 순서**를 명시한다 (쓰는 쪽 먼저) |
-| **여럿이 쓴다** | **순서로는 안 풀린다.** 설계를 바꿔 소유자를 하나로 좁힌다 |
+| 하나가 쓰고 하나가 읽는다 | 실행 순서를 명시한다 (쓰는 쪽 먼저) |
+| 여럿이 쓴다 | 순서로는 안 풀린다. 설계를 바꿔 소유자를 하나로 좁힌다 |
 
-두 번째는 [MAB 가이드라인 `jc_0722`](https://www.mathworks.com/help/simulink/mdl_gd/maab/jc_0722localdatadefinitioninparallelstates.html)가 말하는 바다 — *"한 병렬 상태 안에서만 쓰이는 로컬 변수는 그 상태 안에 정의되어야 한다."*
+두 번째는 [MAB 가이드라인 `jc_0722`](https://www.mathworks.com/help/simulink/mdl_gd/maab/jc_0722localdatadefinitioninparallelstates.html)가 말하는 바다. 한 병렬 State 안에서만 쓰이는 Local Data는 그 State 안에 정의되어야 한다는 것이다.
 
 ---
 
